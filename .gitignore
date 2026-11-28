@@ -1,0 +1,6 @@
+www/
+build/
+*.xcodeproj/
+shots/
+design/*.png
+!design/kufi.png

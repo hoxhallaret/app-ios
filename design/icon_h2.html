@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}html,body{width:1024px;height:1024px;overflow:hidden;background:#1b1c1e}
+svg{display:none}
+</style></head><body>
+<svg id="defs" width="0" height="0" style="display:block;position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg" cx="45%" cy="40%" r="80%"><stop offset="0" stop-color="#2a2c2e"/><stop offset=".55" stop-color="#1d1e20"/><stop offset="1" stop-color="#121314"/></radialGradient>
+  <linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="380" y1="640" x2="500" y2="250"><stop offset="0" stop-color="#0e7f9a"/><stop offset=".45" stop-color="#16c08b"/><stop offset="1" stop-color="#8dffd6"/></linearGradient>
+  <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e4e0"/></linearGradient>
+  <filter id="b90" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="80"/></filter>
+  <filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+  <!-- flat modern kufi, centred at 0,0 (bottom rim at y=+48) -->
+  <g id="kufi">
+    <path d="M-138 30 A138 132 0 0 1 138 30 Z" fill="url(#dome)"/>
+    <g fill="#b9c8c3">
+      <circle cx="-96" cy="-6" r="7"/><circle cx="-66" cy="-30" r="7"/><circle cx="-34" cy="-44" r="7"/><circle cx="34" cy="-44" r="7"/><circle cx="66" cy="-30" r="7"/><circle cx="96" cy="-6" r="7"/>
+      <circle cx="-112" cy="14" r="6"/><circle cx="112" cy="14" r="6"/>
+    </g>
+    <rect x="-146" y="22" width="292" height="30" rx="15" fill="#f2f6f5"/>
+    <rect x="-146" y="40" width="292" height="12" rx="6" fill="#c6d3cf"/>
+    <circle cx="0" cy="-30" r="40" fill="#16201d"/>
+    <path d="M-17 -30 l11 13 l25 -30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</defs></svg>
+
+<!-- A: gray h + gradient swoosh ascender + flat kufi head -->
+<svg id="A" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(-20 70)">
+  <ellipse cx="430" cy="420" rx="240" ry="260" fill="#19c48d" opacity=".42" filter="url(#b90)"/>
+  <rect x="330" y="330" width="150" height="440" rx="75" fill="#fff" opacity=".2"/>
+  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="150" stroke-linecap="round"/>
+  <path d="M405 600 C400 470 420 380 500 300" fill="none" stroke="url(#sw)" stroke-width="150" stroke-linecap="round"/>
+  <use href="#kufi" transform="translate(520 225) rotate(-14) scale(.92)" filter="url(#sh)"/>
+</g>
+<rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- B: same h, real logo kufi as head -->
+<svg id="B" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(-20 70)">
+  <ellipse cx="430" cy="420" rx="240" ry="260" fill="#19c48d" opacity=".42" filter="url(#b90)"/>
+  <rect x="330" y="330" width="150" height="440" rx="75" fill="#fff" opacity=".2"/>
+  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="150" stroke-linecap="round"/>
+  <path d="M405 600 C400 470 420 380 500 300" fill="none" stroke="url(#sw)" stroke-width="150" stroke-linecap="round"/>
+  <image href="kufi.png" x="385" y="95" width="270" height="203" transform="rotate(-14 520 200)" filter="url(#sh)"/>
+</g>
+<rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- C: the kufi IS the arch of the h -->
+<svg id="C" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(-45 30)">
+  <ellipse cx="420" cy="460" rx="230" ry="300" fill="#19c48d" opacity=".42" filter="url(#b90)"/>
+  <rect x="650" y="590" width="140" height="200" rx="70" fill="#fff" opacity=".22"/>
+  <image href="kufi.png" x="425" y="350" width="390" height="293" filter="url(#sh)"/>
+  <rect x="300" y="180" width="150" height="610" rx="75" fill="url(#sw)" transform="translate(0 0)"/>
+</g>
+<rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+<script>document.getElementById(location.hash.slice(1)||'A').style.display='block'</script>
+</body></html>

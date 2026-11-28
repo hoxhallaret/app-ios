@@ -1,0 +1,214 @@
+import UIKit
+import WebKit
+import CoreLocation
+import SafariServices
+
+/// Shows the bundled Hoxhallarët Tanë site (works offline) and gives it native
+/// powers: haptics, share sheet, copy, save to Photos, location and compass for the qibla.
+final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate,
+                               WKScriptMessageHandler, CLLocationManagerDelegate {
+    static let scheme = "hoxhallaret"
+    private var web: WKWebView!
+    private let location = CLLocationManager()
+    private var wantsFix = false
+    private var lightTheme = false
+    private let darkBg = UIColor(red: 0.043, green: 0.067, blue: 0.075, alpha: 1)   // #0b1113
+    private let lightBg = UIColor(red: 0.918, green: 0.961, blue: 0.945, alpha: 1)  // #eaf5f1
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { lightTheme ? .darkContent : .lightContent }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = darkBg
+
+        let cfg = WKWebViewConfiguration()
+        let www = Bundle.main.url(forResource: "www", withExtension: nil)!
+        cfg.setURLSchemeHandler(BundleSchemeHandler(root: www), forURLScheme: Self.scheme)
+        cfg.allowsInlineMediaPlayback = true
+        cfg.mediaTypesRequiringUserActionForPlayback = []
+        let uc = WKUserContentController()
+        uc.addUserScript(WKUserScript(source: bridgeJS, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        uc.add(WeakHandler(self), name: "hx")
+        cfg.userContentController = uc
+
+        web = WKWebView(frame: .zero, configuration: cfg)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.isOpaque = false
+        web.backgroundColor = darkBg
+        web.scrollView.backgroundColor = darkBg
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.allowsLinkPreview = false
+        web.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(web)
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.topAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+
+        location.delegate = self
+        location.headingFilter = 1
+
+        // `-startHash kibla` (launch argument) opens a given page; used for App Store screenshots.
+        let hash = UserDefaults.standard.string(forKey: "startHash") ?? "kreu"
+        web.load(URLRequest(url: URL(string: "\(Self.scheme)://app/index.html#\(hash)")!))
+    }
+
+    // MARK: - Links
+
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = action.request.url, let s = url.scheme?.lowercased() else { return decisionHandler(.allow) }
+        if [Self.scheme, "about", "blob", "data"].contains(s) { return decisionHandler(.allow) }
+        if action.targetFrame?.isMainFrame == false { return decisionHandler(.allow) }
+        openExternal(url)
+        decisionHandler(.cancel)
+    }
+
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = action.request.url { openExternal(url) }
+        return nil
+    }
+
+    private func openExternal(_ url: URL) {
+        guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
+            UIApplication.shared.open(url); return
+        }
+        // Opens the YouTube / TikTok app when installed, otherwise an in-app Safari page.
+        UIApplication.shared.open(url, options: [.universalLinksOnly: true]) { [weak self] opened in
+            guard !opened, let self = self else { return }
+            let sf = SFSafariViewController(url: url)
+            sf.preferredControlTintColor = UIColor(red: 0.37, green: 0.95, blue: 0.75, alpha: 1)
+            self.present(sf, animated: true)
+        }
+    }
+
+    // MARK: - Messages from the page
+
+    func userContentController(_ uc: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let m = message.body as? [String: Any], let t = m["t"] as? String else { return }
+        switch t {
+        case "vib":
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        case "copy":
+            UIPasteboard.general.string = m["text"] as? String
+        case "share":
+            var items: [Any] = []
+            if let d = m["image"] as? String, let img = image(fromDataURL: d) { items.append(img) }
+            if let s = m["text"] as? String, !s.isEmpty { items.append(s) }
+            if !items.isEmpty { presentShare(items) }
+        case "save":
+            if let d = m["image"] as? String, let img = image(fromDataURL: d) {
+                UIImageWriteToSavedPhotosAlbum(img, nil, nil, nil)
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            }
+        case "video":
+            if let id = m["id"] as? String, let url = URL(string: "https://www.youtube.com/watch?v=\(id)") { openExternal(url) }
+        case "geo":
+            wantsFix = true
+            requestFixIfAllowed()
+        case "heading":
+            if CLLocationManager.headingAvailable() { location.startUpdatingHeading() }
+            else { js("window.__hxNoHeading&&window.__hxNoHeading()") }
+        case "theme":
+            lightTheme = (m["light"] as? Bool) ?? false
+            let bg = lightTheme ? lightBg : darkBg
+            view.backgroundColor = bg; web.backgroundColor = bg; web.scrollView.backgroundColor = bg
+            setNeedsStatusBarAppearanceUpdate()
+        default: break
+        }
+    }
+
+    private func presentShare(_ items: [Any]) {
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        vc.popoverPresentationController?.sourceView = view
+        vc.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 80, width: 1, height: 1)
+        present(vc, animated: true)
+    }
+
+    private func image(fromDataURL s: String) -> UIImage? {
+        guard let comma = s.firstIndex(of: ",") else { return nil }
+        guard let data = Data(base64Encoded: String(s[s.index(after: comma)...])) else { return nil }
+        return UIImage(data: data)
+    }
+
+    private func js(_ code: String) { web.evaluateJavaScript(code, completionHandler: nil) }
+
+    // MARK: - Location + compass (qibla)
+
+    private func requestFixIfAllowed() {
+        switch location.authorizationStatus {
+        case .notDetermined: location.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: location.requestLocation()
+        default: wantsFix = false; js("window.__hxGeoErr&&window.__hxGeoErr()")
+        }
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        if wantsFix && manager.authorizationStatus != .notDetermined { requestFixIfAllowed() }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard wantsFix, let l = locations.last else { return }
+        wantsFix = false
+        js("window.__hxGeo&&window.__hxGeo(\(l.coordinate.latitude),\(l.coordinate.longitude),\(l.horizontalAccuracy))")
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        guard wantsFix else { return }
+        wantsFix = false
+        js("window.__hxGeoErr&&window.__hxGeoErr()")
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading h: CLHeading) {
+        let deg = h.trueHeading >= 0 ? h.trueHeading : h.magneticHeading
+        js("window.__hxHeading&&window.__hxHeading(\(deg))")
+    }
+
+    func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool { true }
+}
+
+/// Avoids a retain cycle between WKUserContentController and the view controller.
+private final class WeakHandler: NSObject, WKScriptMessageHandler {
+    weak var target: WKScriptMessageHandler?
+    init(_ t: WKScriptMessageHandler) { target = t }
+    func userContentController(_ uc: WKUserContentController, didReceive message: WKScriptMessage) {
+        target?.userContentController(uc, didReceive: message)
+    }
+}
+
+/// Serves the bundled `www` folder as hoxhallaret://app/... so fonts, data and storage work offline.
+final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
+    private let root: URL
+    init(root: URL) { self.root = root.standardizedFileURL }
+
+    private static let types: [String: String] = [
+        "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8",
+        "json": "application/json", "webmanifest": "application/manifest+json", "png": "image/png", "jpg": "image/jpeg",
+        "jpeg": "image/jpeg", "webp": "image/webp", "svg": "image/svg+xml", "gif": "image/gif", "ico": "image/x-icon",
+        "woff": "font/woff", "woff2": "font/woff2", "ttf": "font/ttf", "otf": "font/otf", "txt": "text/plain; charset=utf-8",
+        "xml": "application/xml", "mp3": "audio/mpeg", "mp4": "video/mp4",
+    ]
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        guard let url = task.request.url else { return }
+        var path = url.path
+        if path.isEmpty || path == "/" { path = "/index.html" }
+        let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
+        guard file.path.hasPrefix(root.path), let data = try? Data(contentsOf: file) else {
+            task.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)
+            task.didFinish()
+            return
+        }
+        let type = Self.types[file.pathExtension.lowercased()] ?? "application/octet-stream"
+        let headers = ["Content-Type": type, "Content-Length": "\(data.count)", "Cache-Control": "no-cache"]
+        task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
+        task.didReceive(data)
+        task.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+}

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}html,body{width:1024px;height:1024px;overflow:hidden;background:#151718}
+svg{display:block}
+</style></head><body>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#26292b"/><stop offset=".6" stop-color="#18191b"/><stop offset="1" stop-color="#0f1011"/></radialGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#a6ffe0"/><stop offset=".35" stop-color="#2fd89f"/><stop offset=".75" stop-color="#0fa077"/><stop offset="1" stop-color="#0c7d93"/></linearGradient>
+  <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".34"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="blur80" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+  <filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="ksh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>
+  <clipPath id="stemClip"><rect x="325" y="282" width="150" height="488" rx="75"/></clipPath>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g transform="translate(-28 78)">
+  <!-- green glow behind the stem -->
+  <ellipse cx="420" cy="520" rx="210" ry="300" fill="#1fd398" opacity=".55" filter="url(#blur80)"/>
+  <!-- arch + right leg (translucent grey) -->
+  <path d="M400 585 Q400 470 540 470 Q680 470 680 600 L680 695" fill="none" stroke="url(#arch)" stroke-width="150" stroke-linecap="round"/>
+  <!-- stem with gradient -->
+  <rect x="325" y="282" width="150" height="488" rx="75" fill="url(#stem)"/>
+  <ellipse cx="350" cy="560" rx="60" ry="260" fill="url(#hl)" clip-path="url(#stemClip)" opacity=".8"/>
+  <!-- soft shadow of the kufi on the stem -->
+  <ellipse cx="400" cy="322" rx="120" ry="30" fill="#000" opacity=".35" filter="url(#blur30)" clip-path="url(#stemClip)"/>
+  <!-- kufi as the head of the h -->
+  <image xlink:href="kufi.png" x="258" y="82" width="290" height="218" filter="url(#ksh)" transform="rotate(-7 403 200)"/>
+</g>
+<rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1024px;height:1024px;overflow:hidden}
+body{position:relative;background:radial-gradient(circle at 50% 28%,#2cc191 0%,#0c6b4f 38%,#053a2b 70%,#021a13 100%)}
+.rays{position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(190,255,230,.13) 0deg 4deg,transparent 4deg 15deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%,#000 18%,transparent 52%);transform:translateY(-10px)}
+.halo{position:absolute;left:50%;top:50%;width:820px;height:820px;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(120,255,205,.55),rgba(40,200,150,.18) 45%,transparent 70%);filter:blur(10px)}
+.disc{position:absolute;left:50%;top:50%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;
+ background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 45%,rgba(255,255,255,.02) 60%,rgba(160,255,220,.16));
+ box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 18px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.22),0 40px 80px rgba(0,0,0,.45)}
+.disc::before{content:"";position:absolute;inset:34px;border-radius:50%;border:2px solid rgba(200,255,235,.35);box-shadow:0 0 30px rgba(120,255,205,.35)}
+.disc::after{content:"";position:absolute;left:12%;top:5%;width:76%;height:40%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));filter:blur(2px)}
+.k{position:absolute;left:50%;top:52%;width:580px;transform:translate(-50%,-50%);filter:drop-shadow(0 34px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(140,255,210,.25))}
+.k img{width:100%;display:block}
+.k .sheen{position:absolute;inset:0;-webkit-mask:url(kufi.png) center/100% 100% no-repeat;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 42%,transparent 52%);mix-blend-mode:screen}
+.sp{position:absolute;width:90px;height:90px;filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px rgba(150,255,220,.9))}
+.sp::before,.sp::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+.sp::before{width:10px;height:100%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
+.sp::after{height:10px;width:100%;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);border-radius:0}
+.grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body>
+<div class="rays"></div><div class="halo"></div><div class="disc"></div>
+<div class="k"><img src="kufi.png"><div class="sheen"></div></div>
+<div class="sp" style="left:735px;top:205px"></div><div class="sp" style="left:205px;top:690px;transform:scale(.55)"></div>
+<div class="grain"></div></body></html>
