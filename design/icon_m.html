@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}html,body{width:1024px;height:1024px;overflow:hidden;background:#000}
+svg.v{display:none;position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- the h (stem + arch), drawn with currentColor -->
+  <g id="h"><rect x="330" y="330" width="150" height="440" rx="75" fill="currentColor"/><path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="currentColor" stroke-width="150" stroke-linecap="round"/></g>
+  <g id="hIn"><rect x="341" y="341" width="128" height="418" rx="64" fill="currentColor"/><path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="currentColor" stroke-width="128" stroke-linecap="round"/></g>
+  <mask id="hM" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><use href="#h" style="color:#fff"/></mask>
+  <filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+  <filter id="b20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="b60" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+  <filter id="b120" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="120"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+  <filter id="kGlow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#39ffb6" flood-opacity=".9"/><feDropShadow dx="0" dy="0" stdDeviation="40" flood-color="#39ffb6" flood-opacity=".5"/></filter>
+</defs></svg>
+
+<!-- 1 BARDHË MINIMAL -->
+<svg class="v" id="v1" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c48d"/><stop offset="1" stop-color="#0a6b51"/></linearGradient>
+  <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2efea"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#bg1)"/>
+  <g transform="translate(-33 60)">
+    <ellipse cx="510" cy="800" rx="300" ry="34" fill="#0a4b39" opacity=".22" filter="url(#b20)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#g1)" mask="url(#hM)"/>
+    <image href="kufi.png" x="260" y="140" width="290" height="218" filter="url(#sh)"/>
+  </g>
+</svg>
+
+<!-- 2 NEON -->
+<svg class="v" id="v2" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#04070a"/>
+  <ellipse cx="512" cy="560" rx="380" ry="320" fill="#0c3b2d" opacity=".7" filter="url(#b120)"/>
+  <g transform="translate(-33 60)">
+    <use href="#h" style="color:#39ffb6" filter="url(#b60)" opacity=".55"/>
+    <use href="#h" style="color:#39ffb6" filter="url(#b20)" opacity=".8"/>
+    <use href="#h" style="color:#c9ffe9"/>
+    <use href="#hIn" style="color:#04070a"/>
+    <use href="#hIn" style="color:#39ffb6" opacity=".07"/>
+    <image href="kufi.png" x="260" y="140" width="290" height="218" filter="url(#kGlow)"/>
+  </g>
+</svg>
+
+<!-- 3 3D PLASTELINË -->
+<svg class="v" id="v3" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg3" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#e9fff6"/><stop offset=".6" stop-color="#a9ecd2"/><stop offset="1" stop-color="#6fd3ad"/></radialGradient>
+  <linearGradient id="top3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef0bd"/><stop offset="1" stop-color="#14b07f"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#bg3)"/>
+  <g transform="translate(-45 52)">
+    <use href="#h" style="color:#0b5a44" transform="translate(40 50)" filter="url(#b60)" opacity=".45"/>
+    <g id="ext"></g>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#top3)" mask="url(#hM)"/>
+    <use href="#hIn" style="color:#fff" opacity=".14" transform="translate(-6 -8)"/>
+    <image href="kufi.png" x="258" y="136" width="292" height="219" filter="url(#sh)"/>
+  </g>
+</svg>
+
+<!-- 4 XHAM ME NGJYRA -->
+<svg class="v" id="v4" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#071a2a"/>
+  <circle cx="200" cy="230" r="330" fill="#13e0a0" filter="url(#b120)"/>
+  <circle cx="860" cy="300" r="300" fill="#1a7cff" filter="url(#b120)" opacity=".85"/>
+  <circle cx="620" cy="900" r="360" fill="#0b8f6a" filter="url(#b120)"/>
+  <circle cx="180" cy="900" r="260" fill="#5a3cff" filter="url(#b120)" opacity=".45"/>
+  <g transform="translate(-33 60)">
+    <use href="#h" style="color:#001a12" transform="translate(0 30)" filter="url(#b60)" opacity=".35"/>
+    <use href="#h" style="color:#ffffff" opacity=".55"/>
+    <use href="#hIn" style="color:#ffffff" opacity=".0"/>
+    <use href="#hIn" style="color:#7fe7c8" opacity=".55"/>
+    <use href="#hIn" style="color:#ffffff" opacity=".18" transform="translate(-4 -6)"/>
+    <image href="kufi.png" x="260" y="140" width="290" height="218" filter="url(#sh)"/>
+  </g>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- 5 DY NGJYRA + HIJE E GJATË -->
+<svg class="v" id="v5" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16e0a3"/><stop offset=".55" stop-color="#0c9c86"/><stop offset="1" stop-color="#0a4f7d"/></linearGradient>
+  <linearGradient id="ls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03322b" stop-opacity=".45"/><stop offset="1" stop-color="#03322b" stop-opacity="0"/></linearGradient>
+  <mask id="lsM" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g id="lsg"></g></mask></defs>
+  <rect width="1024" height="1024" fill="url(#bg5)"/>
+  <g transform="translate(-33 60)">
+    <rect x="0" y="0" width="1400" height="1400" fill="url(#ls)" mask="url(#lsM)"/>
+    <use href="#h" style="color:#ffffff"/>
+    <image href="kufi.png" x="260" y="140" width="290" height="218" filter="url(#sh)"/>
+  </g>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- 6 LETËR ME SHTRESA -->
+<svg class="v" id="v6" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#0a2f24"/>
+  <circle cx="512" cy="512" r="470" fill="#0d3e30" filter="url(#sh)"/>
+  <circle cx="512" cy="512" r="400" fill="#11503d" filter="url(#sh)"/>
+  <circle cx="512" cy="512" r="330" fill="#16654d" filter="url(#sh)"/>
+  <g transform="translate(-33 60)">
+    <use href="#h" style="color:#0f7a5a" transform="translate(18 18)" filter="url(#sh)"/>
+    <use href="#h" style="color:#22b585" transform="translate(9 9)" filter="url(#sh)"/>
+    <use href="#h" style="color:#f4fbf8" filter="url(#sh)"/>
+    <image href="kufi.png" x="260" y="140" width="290" height="218" filter="url(#sh)"/>
+  </g>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<script>
+// 3D extrusion for v3
+const ns='http://www.w3.org/2000/svg', ext=document.getElementById('ext');
+for(let i=28;i>0;i-=2){const u=document.createElementNS(ns,'use');u.setAttribute('href','#h');u.setAttribute('transform',`translate(${i*.55} ${i})`);u.style.color=i>20?'#08503b':'#0c7356';ext.appendChild(u);}
+// long shadow for v5
+const lsg=document.getElementById('lsg');
+for(let i=0;i<=420;i+=6){const u=document.createElementNS(ns,'use');u.setAttribute('href','#h');u.setAttribute('transform',`translate(${i} ${i})`);u.style.color='#fff';lsg.appendChild(u);}
+document.getElementById('v'+(location.hash.slice(1)||'1')).style.display='block';
+</script>
+</body></html>

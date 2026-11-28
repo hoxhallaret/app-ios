@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}html,body{width:1024px;height:1024px;overflow:hidden;background:#000}
+svg.v{display:none}
+@font-face{font-family:PopL;src:url(Poppins-Light.ttf);font-weight:300}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+  <radialGradient id="bg" cx="50%" cy="34%" r="80%"><stop offset="0" stop-color="#17855f"/><stop offset=".55" stop-color="#06402f"/><stop offset="1" stop-color="#021a13"/></radialGradient>
+  <linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="200" y1="740" x2="330" y2="120"><stop offset="0" stop-color="#0e7f9a"/><stop offset=".45" stop-color="#19c48f"/><stop offset="1" stop-color="#9dffd9"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+  <g id="H" fill="none" stroke-linecap="round"><path d="M215 160 V720 M445 160 V720 M215 395 H445"/></g>
+  <g id="T" fill="none" stroke-linecap="round"><path d="M580 165 H840 M710 165 V720"/></g>
+  <filter id="b60" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+  <filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="30" stdDeviation="26" flood-color="#000" flood-opacity=".6"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+</defs></svg>
+
+<!-- A: H glossy green, T glass -->
+<svg class="v" id="A" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <use href="#H" stroke="#2fe0a6" stroke-width="130" filter="url(#b60)" opacity=".5"/>
+  <use href="#H" stroke="url(#sw)" stroke-width="130"/>
+  <path d="M182 190 V690" stroke="#fff" stroke-opacity=".35" stroke-width="9" stroke-linecap="round"/>
+  <use href="#T" stroke="url(#glass)" stroke-width="130"/>
+  <use href="#T" stroke="#0a4936" stroke-width="122" opacity=".35"/>
+  <image href="kufi.png" x="247" y="488" width="530" height="398" filter="url(#sh)"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- B: both letters soft glass, kufi big in front -->
+<svg class="v" id="B" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <use href="#H" stroke="#5ef2c0" stroke-width="130" filter="url(#b60)" opacity=".35"/>
+  <use href="#T" stroke="#5ef2c0" stroke-width="130" filter="url(#b60)" opacity=".35"/>
+  <use href="#H" stroke="url(#glass)" stroke-width="130"/>
+  <use href="#T" stroke="url(#glass)" stroke-width="130"/>
+  <use href="#H" stroke="#0b5a42" stroke-width="118" opacity=".45"/>
+  <use href="#T" stroke="#0b5a42" stroke-width="118" opacity=".45"/>
+  <image href="kufi.png" x="247" y="488" width="530" height="398" filter="url(#sh)"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- D: chosen 2, letters cut by the top corners, darker -->
+<svg class="v" id="D" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfffe6" stop-opacity=".45"/><stop offset="1" stop-color="#bfffe6" stop-opacity=".12"/></linearGradient>
+    <g id="Hc" fill="none" stroke-linecap="round"><path d="M70 -140 V430 M330 -140 V430 M70 175 H330"/></g>
+    <g id="Tc" fill="none" stroke-linecap="round"><path d="M640 40 H1160 M900 40 V430"/></g>
+  </defs>
+  <radialGradient id="bgD" cx="50%" cy="45%" r="78%"><stop offset="0" stop-color="#0c5640"/><stop offset=".6" stop-color="#042a1f"/><stop offset="1" stop-color="#01120d"/></radialGradient>
+  <rect width="1024" height="1024" fill="url(#bgD)"/>
+  <use href="#Hc" stroke="#5ef2c0" stroke-width="150" filter="url(#b60)" opacity=".18"/>
+  <use href="#Tc" stroke="#5ef2c0" stroke-width="150" filter="url(#b60)" opacity=".18"/>
+  <use href="#Hc" stroke="url(#glassD)" stroke-width="150"/>
+  <use href="#Tc" stroke="url(#glassD)" stroke-width="150"/>
+  <use href="#Hc" stroke="#021a13" stroke-width="140" opacity=".85"/>
+  <use href="#Tc" stroke="#021a13" stroke-width="140" opacity=".85"/>
+  <image href="kufi.png" x="197" y="320" width="630" height="473" filter="url(#sh)"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- E: Poppins Light H bottom-left, T bottom-right, cut by the corners -->
+<svg class="v" id="E" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgE" cx="50%" cy="40%" r="78%"><stop offset="0" stop-color="#0c5640"/><stop offset=".6" stop-color="#042a1f"/><stop offset="1" stop-color="#01120d"/></radialGradient>
+    <linearGradient id="txtE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfffe6" stop-opacity=".40"/><stop offset="1" stop-color="#bfffe6" stop-opacity=".10"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgE)"/>
+  <g font-family="PopL" font-weight="300" font-size="600">
+    <text x="-62" y="1095" fill="#5ef2c0" opacity=".16" filter="url(#b60)">H</text>
+    <text x="700" y="1095" fill="#5ef2c0" opacity=".16" filter="url(#b60)">T</text>
+    <text x="-62" y="1095" fill="url(#txtE)">H</text>
+    <text x="700" y="1095" fill="url(#txtE)">T</text>
+  </g>
+  <image href="kufi.png" x="197" y="215" width="630" height="473" filter="url(#sh)"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- C: H and T solid mint, kufi in front -->
+<svg class="v" id="C" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <use href="#H" stroke="url(#sw)" stroke-width="130"/>
+  <use href="#T" stroke="url(#sw)" stroke-width="130" opacity=".75"/>
+  <image href="kufi.png" x="247" y="488" width="530" height="398" filter="url(#sh)"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+<script>document.getElementById(location.hash.slice(1)||'A').style.display='block'</script>
+</body></html>
