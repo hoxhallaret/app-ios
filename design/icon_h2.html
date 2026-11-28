@@ -8,6 +8,7 @@ svg{display:none}
   <linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="380" y1="640" x2="500" y2="250"><stop offset="0" stop-color="#0e7f9a"/><stop offset=".45" stop-color="#16c08b"/><stop offset="1" stop-color="#8dffd6"/></linearGradient>
   <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e4e0"/></linearGradient>
   <filter id="b90" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="80"/></filter>
+  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
   <filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
   <!-- flat modern kufi, centred at 0,0 (bottom rim at y=+48) -->
@@ -37,16 +38,38 @@ svg{display:none}
 <rect width="1024" height="1024" filter="url(#grain)"/>
 </svg>
 
-<!-- B: same h, real logo kufi as head -->
+<!-- B: modern: glass grey body, glossy green stroke, kufi lit green from below -->
 <svg id="B" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="1024" height="1024" fill="url(#bg)"/>
-<g transform="translate(-20 70)">
-  <ellipse cx="430" cy="420" rx="240" ry="260" fill="#19c48d" opacity=".42" filter="url(#b90)"/>
-  <rect x="330" y="330" width="150" height="440" rx="75" fill="#fff" opacity=".2"/>
-  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="150" stroke-linecap="round"/>
-  <path d="M405 600 C400 470 420 380 500 300" fill="none" stroke="url(#sw)" stroke-width="150" stroke-linecap="round"/>
-  <image href="kufi.png" x="385" y="95" width="270" height="203" transform="rotate(-14 520 200)" filter="url(#sh)"/>
+<defs>
+  <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25282a"/><stop offset=".55" stop-color="#17191a"/><stop offset="1" stop-color="#0d0e0f"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f52"/><stop offset="1" stop-color="#2b2e30"/></linearGradient>
+  <linearGradient id="glassEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+  <linearGradient id="kTint" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="kMask" maskContentUnits="userSpaceOnUse"><rect x="-160" y="-200" width="320" height="240" fill="url(#kTint)"/></mask>
+  <filter id="green" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .25  0 0 0 0 1  0 0 0 0 .72  0 0 0 1 0"/></filter>
+  <filter id="b40" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bgM)"/>
+<ellipse cx="420" cy="430" rx="300" ry="330" fill="#14b884" opacity=".38" filter="url(#b90)"/>
+<g transform="translate(-28 92)">
+  <!-- glass grey h body -->
+  <rect x="330" y="330" width="150" height="440" rx="75" fill="url(#glass)"/>
+  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="url(#glass)" stroke-width="150" stroke-linecap="round"/>
+  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="url(#glassEdge)" stroke-width="150" stroke-linecap="round" opacity=".55"/>
+  <path d="M405 585 Q405 470 545 470 Q685 470 685 600 L685 695" fill="none" stroke="#2f3335" stroke-width="144" stroke-linecap="round" opacity=".55"/>
+  <!-- green glow under the stroke -->
+  <path d="M405 600 C400 480 410 380 462 282" fill="none" stroke="#1fe0a0" stroke-width="150" stroke-linecap="round" opacity=".55" filter="url(#b40)"/>
+  <!-- glossy green stroke -->
+  <path d="M405 600 C400 480 410 380 462 282" fill="none" stroke="url(#sw)" stroke-width="150" stroke-linecap="round"/>
+  <path d="M368 600 C362 490 370 400 412 318" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="10" stroke-linecap="round"/>
+  <!-- kufi joined on top, lit green from below -->
+  <g transform="translate(470 258) rotate(16)">
+    <ellipse cx="0" cy="10" rx="118" ry="22" fill="#000" opacity=".5" filter="url(#b30)"/>
+    <image href="kufi.png" x="-152" y="-196" width="304" height="228" filter="url(#sh)"/>
+    <image href="kufi.png" x="-152" y="-196" width="304" height="228" filter="url(#green)" mask="url(#kMask)" opacity=".7" style="mix-blend-mode:screen"/>
+  </g>
 </g>
+<rect width="1024" height="1024" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="6"/>
 <rect width="1024" height="1024" filter="url(#grain)"/>
 </svg>
 
