@@ -29,7 +29,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Hoxhallarët
+        CFBundleDisplayName: Hoxhallarët Tanë
         CFBundleDevelopmentRegion: sq
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
