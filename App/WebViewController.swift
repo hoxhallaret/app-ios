@@ -83,8 +83,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     private func openExternal(_ url: URL) {
-        guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
-            UIApplication.shared.open(url); return
+        let sc = url.scheme?.lowercased() ?? ""
+        guard ["http", "https"].contains(sc) else {
+            // security: only e-mail and phone links leave the app this way, never other app schemes
+            if ["mailto", "tel"].contains(sc) { UIApplication.shared.open(url) }
+            return
         }
         // Opens the YouTube / TikTok app when installed, otherwise an in-app Safari page.
         UIApplication.shared.open(url, options: [.universalLinksOnly: true]) { [weak self] opened in
@@ -98,6 +101,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     // MARK: - Messages from the page
 
     func userContentController(_ uc: WKUserContentController, didReceive message: WKScriptMessage) {
+        // security: only our own page in the main frame may use the bridge (never the YouTube iframe)
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.protocol == Self.scheme else { return }
         guard let m = message.body as? [String: Any], let t = m["t"] as? String else { return }
         switch t {
         case "vib":
