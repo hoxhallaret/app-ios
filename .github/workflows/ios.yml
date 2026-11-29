@@ -46,9 +46,10 @@ jobs:
           APP=$(find build/Build/Products -maxdepth 2 -name "*.app" | head -1)
           xcrun simctl install "$DEV" "$APP"
           mkdir -p shots
-          for h in kreu hadithe kuran dhikri numeruesi kibla video thenie studio; do
+          xcrun simctl launch "$DEV" com.hoxhallarettane.app -startHash kreu; sleep 15   # first launch warms up
+          for h in kreu mushaf mushaf-3 hadithe kuran dhikri numeruesi kibla video thenie studio; do
             xcrun simctl launch --terminate-running-process "$DEV" com.hoxhallarettane.app -startHash "$h"
-            sleep 7
+            sleep 9
             xcrun simctl io "$DEV" screenshot "shots/$h.png"
           done
           ls -la shots
