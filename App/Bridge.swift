@@ -42,7 +42,8 @@ let bridgeJS = #"""
   // videos open in the YouTube app (or Safari) instead of an embedded player
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-vid]');
-    if (b) { e.stopImmediatePropagation(); e.preventDefault(); post({ t: 'video', id: b.dataset.vid }); }
+    if (b && navigator.onLine) { e.stopImmediatePropagation(); e.preventDefault(); post({ t: 'video', id: b.dataset.vid }); }
+    // offline: the site's own handler shows "Ligjëratat hapen me internet…"
   }, true);
 
   // location for the qibla
