@@ -2,6 +2,7 @@ import UIKit
 import WebKit
 import CoreLocation
 import SafariServices
+import UserNotifications
 
 /// Shows the bundled Hoxhallarët Tanë site (works offline) and gives it native
 /// powers: haptics, share sheet, copy, save to Photos, location and compass for the qibla.
@@ -114,12 +115,45 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "heading":
             if CLLocationManager.headingAvailable() { location.startUpdatingHeading() }
             else { js("window.__hxNoHeading&&window.__hxNoHeading()") }
+        case "notif":
+            scheduleNotifications(on: (m["on"] as? Bool) ?? false,
+                                  withSound: (m["vib"] as? Bool) ?? true,
+                                  items: (m["items"] as? [[String: Any]]) ?? [])
         case "theme":
             lightTheme = (m["light"] as? Bool) ?? false
             let bg = lightTheme ? lightBg : darkBg
             view.backgroundColor = bg; web.backgroundColor = bg; web.scrollView.backgroundColor = bg
             setNeedsStatusBarAppearanceUpdate()
         default: break
+        }
+    }
+
+    // MARK: - Prayer-time notifications (local, scheduled on the phone, work offline)
+
+    /// Replaces all pending prayer notifications. `withSound` = sound + vibration; otherwise a silent banner.
+    private func scheduleNotifications(on: Bool, withSound: Bool, items: [[String: Any]]) {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { reqs in
+            center.removePendingNotificationRequests(withIdentifiers: reqs.map(\.identifier).filter { $0.hasPrefix("namaz-") })
+            guard on else { return }
+            center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+                guard granted else {
+                    DispatchQueue.main.async { self.js("window.HX&&window.HX.toast&&window.HX.toast('Lejo njoftimet te Settings → Hoxhallarët')") }
+                    return
+                }
+                for it in items.prefix(60) {
+                    guard let at = it["at"] as? Double, let title = it["title"] as? String else { continue }
+                    let c = UNMutableNotificationContent()
+                    c.title = title
+                    c.body = (it["body"] as? String) ?? ""
+                    c.sound = withSound ? .default : nil
+                    let date = Date(timeIntervalSince1970: at)
+                    let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+                    let req = UNNotificationRequest(identifier: "namaz-\(Int(at))", content: c,
+                                                    trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
+                    center.add(req)
+                }
+            }
         }
     }
 
