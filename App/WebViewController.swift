@@ -19,8 +19,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     // The site keeps a dark strip under the status bar in both themes, so the text is always light.
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
+    /// A tapped notification opens its page (e.g. the evening dhikr reminder opens #dhikri).
+    @objc private func openFromNotification(_ n: Notification) {
+        guard let h = n.object as? String, h.range(of: "^[a-z0-9-]+$", options: .regularExpression) != nil else { return }
+        js("location.hash='\(h)'")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        NotificationCenter.default.addObserver(self, selector: #selector(openFromNotification(_:)), name: Notification.Name("hxOpenHash"), object: nil)
         view.backgroundColor = darkBg
 
         let cfg = WKWebViewConfiguration()
@@ -147,6 +154,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                     c.title = title
                     c.body = (it["body"] as? String) ?? ""
                     c.sound = withSound ? .default : nil
+                    c.userInfo = ["hash": (it["hash"] as? String) ?? "namazi"]   // page to open when tapped
                     let date = Date(timeIntervalSince1970: at)
                     let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
                     let req = UNNotificationRequest(identifier: "namaz-\(Int(at))", content: c,
