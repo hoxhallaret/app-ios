@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../site/fonts/brico-800.woff);font-weight:800}
+@font-face{font-family:J;src:url(../../site/fonts/jakarta.woff);font-weight:300 800}
+*{margin:0;box-sizing:border-box}
+body{width:2200px;padding:60px 60px 50px;background:radial-gradient(80% 70% at 50% 0%,#0f5a44,#03120d 70%);color:#fff;font-family:J,sans-serif}
+h1{font:800 64px/1 B;letter-spacing:-.01em}
+.sub{margin:14px 0 40px;font:500 26px/1.4 J;color:rgba(255,255,255,.8)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:34px}
+.st{display:grid;gap:16px;justify-items:center}
+.num{display:flex;align-items:center;gap:12px;align-self:start;justify-self:start}
+.num b{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#5ef2c0;color:#03140e;font:800 26px/1 B}
+.num span{font:800 26px/1.15 B}
+.ph{position:relative;width:360px;height:700px;border-radius:52px;background:#f2f2f7;border:10px solid #1c1c1e;box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden;color:#111}
+.ph .isl{position:absolute;left:50%;top:12px;width:110px;height:32px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.ph .tt{padding:70px 22px 0;font:800 30px/1.1 B}
+.ph .ln{margin:14px 22px 0;height:16px;border-radius:8px;background:#d9d9e0}
+.ph .ln.s{width:60%}
+.ph .card{margin:18px 18px 0;padding:16px;border-radius:16px;background:#fff;font:600 17px/1.3 J;color:#333}
+.ph .btnA{margin:20px 18px 0;padding:16px;border-radius:14px;background:#0a84ff;color:#fff;text-align:center;font:700 19px/1 J}
+.ph .opt{margin:10px 18px 0;padding:16px;border-radius:14px;background:#fff;font:600 18px/1 J;display:flex;justify-content:space-between}
+.ph .opt.on{outline:3px solid #0a84ff}
+.ph .tabs{position:absolute;left:0;right:0;bottom:0;height:86px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;padding-bottom:16px}
+.ph .tabs i{font:600 13px/1 J;font-style:normal;color:#8e8e93;display:grid;justify-items:center;gap:6px}
+.ph .tabs i::before{content:"";width:26px;height:26px;border-radius:8px;background:#c7c7cc}
+.ph .tabs i.on{color:#0a84ff}.ph .tabs i.on::before{background:#0a84ff}
+.ph .id{margin:18px 18px 0;height:170px;border-radius:16px;border:3px dashed #0a84ff;display:grid;place-items:center;font:700 18px/1.3 J;color:#0a84ff;text-align:center;background:#fff}
+.arrow{position:absolute;width:150px;height:70px;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.ring{position:absolute;border:5px solid #ff3b5c;border-radius:16px;z-index:4;box-shadow:0 0 0 6px rgba(255,59,92,.25)}
+.cap{font:600 22px/1.4 J;color:rgba(255,255,255,.92);text-align:center;max-width:380px}
+.cap b{color:#5ef2c0}
+.note{margin-top:38px;padding:22px 28px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:500 23px/1.5 J}
+.note b{color:#ffd27a}
+</style></head><body>
+<h1>Si të hapësh llogarinë Apple Developer</h1>
+<p class="sub">Në aplikacionin <b>Apple Developer</b> në iPhone. Shtyp aty ku tregon shigjeta e kuqe. Pamjet janë skicë e thjeshtë; butonat kanë po këta emra.</p>
+<div class="row">
+
+ <div class="st"><div class="num"><b>1</b><span>Hape Account</span></div>
+  <div class="ph"><div class="isl"></div><div class="tt">Discover</div><div class="ln"></div><div class="ln s"></div><div class="card">News · Videos · Events</div><div class="ln"></div><div class="ln s"></div>
+   <div class="tabs"><i>Discover</i><i>Videos</i><i>Search</i><i class="on">Account</i></div>
+   <div class="ring" style="left:248px;top:604px;width:74px;height:70px"></div>
+   <svg class="arrow" style="left:150px;top:520px;transform:rotate(35deg)" viewBox="0 0 150 70"><path d="M5 35h110" stroke="#ff3b5c" stroke-width="14" stroke-linecap="round"/><path d="M95 8l45 27-45 27z" fill="#ff3b5c"/></svg>
+  </div>
+  <p class="cap">Shtyp <b>Account</b> poshtë djathtas, pastaj hyr me Apple ID-në tënde.</p></div>
+
+ <div class="st"><div class="num"><b>2</b><span>Enroll Now</span></div>
+  <div class="ph"><div class="isl"></div><div class="tt">Account</div><div class="card">Apple Developer Program<br><span style="font-weight:500;color:#666">Publish apps on the App Store</span></div>
+   <div class="btnA">Enroll Now</div><div class="ln"></div><div class="ln s"></div>
+   <div class="tabs"><i>Discover</i><i>Videos</i><i>Search</i><i class="on">Account</i></div>
+   <div class="ring" style="left:10px;top:216px;width:320px;height:62px"></div>
+   <svg class="arrow" style="left:110px;top:296px;transform:rotate(-90deg)" viewBox="0 0 150 70"><path d="M5 35h110" stroke="#ff3b5c" stroke-width="14" stroke-linecap="round"/><path d="M95 8l45 27-45 27z" fill="#ff3b5c"/></svg>
+  </div>
+  <p class="cap">Shtyp <b>Enroll Now</b>. Nëse del <b>Agree</b> për marrëveshjen, shtyp Agree. Pastaj <b>Continue</b>.</p></div>
+
+ <div class="st"><div class="num"><b>3</b><span>Emri dhe letërnjoftimi</span></div>
+  <div class="ph"><div class="isl"></div><div class="tt">Your information</div><div class="opt">First name</div><div class="opt">Last name</div><div class="opt">Phone</div>
+   <div class="id">📷<br>Fotografo letërnjoftimin<br>ose pasaportën</div><div class="btnA">Continue</div>
+   <div class="ring" style="left:10px;top:298px;width:320px;height:178px"></div>
+   <svg class="arrow" style="left:-34px;top:352px;transform:scale(.7)" viewBox="0 0 150 70"><path d="M5 35h110" stroke="#ff3b5c" stroke-width="14" stroke-linecap="round"/><path d="M95 8l45 27-45 27z" fill="#ff3b5c"/></svg>
+  </div>
+  <p class="cap">Shkruaj <b>emrin e vërtetë</b> si në letërnjoftim (ky del si emri i shitësit në App Store), pastaj fotografo <b>letërnjoftimin ose pasaportën</b>. Shtyp <b>Continue</b>.</p></div>
+
+ <div class="st"><div class="num"><b>4</b><span>Zgjidh Individual</span></div>
+  <div class="ph"><div class="isl"></div><div class="tt">Entity type</div><div class="opt on">Individual <span>✓</span></div><div class="opt">Organization</div><div class="ln"></div><div class="ln s"></div><div class="btnA">Agree</div>
+   <div class="ring" style="left:10px;top:118px;width:320px;height:62px"></div>
+   <svg class="arrow" style="left:120px;top:190px;transform:rotate(-90deg)" viewBox="0 0 150 70"><path d="M5 35h110" stroke="#ff3b5c" stroke-width="14" stroke-linecap="round"/><path d="M95 8l45 27-45 27z" fill="#ff3b5c"/></svg>
+  </div>
+  <p class="cap">Zgjidh <b>Individual</b> (person privat), pastaj lexo marrëveshjen dhe shtyp <b>Agree</b>.</p></div>
+
+ <div class="st"><div class="num"><b>5</b><span>Subscribe</span></div>
+  <div class="ph"><div class="isl"></div><div class="tt">Membership</div><div class="card">Apple Developer Program<br><b style="font-size:24px;color:#111">99 USD / vit</b><br><span style="font-weight:500;color:#666">në monedhën vendore</span></div><div class="btnA">Subscribe</div>
+   <div class="ring" style="left:10px;top:236px;width:320px;height:62px"></div>
+   <svg class="arrow" style="left:110px;top:318px;transform:rotate(-90deg)" viewBox="0 0 150 70"><path d="M5 35h110" stroke="#ff3b5c" stroke-width="14" stroke-linecap="round"/><path d="M95 8l45 27-45 27z" fill="#ff3b5c"/></svg>
+  </div>
+  <p class="cap">Shtyp <b>Subscribe</b> dhe paguaj <b>vetë</b> me Face ID. Pas pagesës vjen një email konfirmimi (deri në 24 orë).</p></div>
+</div>
+<div class="note"><b>Para se të fillosh:</b> Apple ID-ja duhet të ketë verifikimin me dy hapa (two-factor) të ndezur. Bëje gjithë procesin në një telefon. Nëse aplikacioni thotë se regjistrimi nuk lejohet në Maqedoninë e Veriut, regjistrohu në web te developer.apple.com/programs/enroll. Kur të vijë email-i i konfirmimit, më thuaj dhe pjesën tjetër e bëj unë.</div>
+</body></html>

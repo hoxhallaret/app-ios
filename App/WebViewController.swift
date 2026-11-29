@@ -12,8 +12,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let location = CLLocationManager()
     private var wantsFix = false
     private var lightTheme = false
-    private let darkBg = UIColor(red: 0.043, green: 0.067, blue: 0.075, alpha: 1)   // #0b1113
-    private let lightBg = UIColor(red: 0.918, green: 0.961, blue: 0.945, alpha: 1)  // #eaf5f1
+    private let darkBg = UIColor(red: 0.075, green: 0.059, blue: 0.043, alpha: 1)   // #130f0b
+    private let lightBg = UIColor(red: 0.965, green: 0.937, blue: 0.910, alpha: 1)  // #f6efe8
 
     // The site keeps a dark strip under the status bar in both themes, so the text is always light.
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }

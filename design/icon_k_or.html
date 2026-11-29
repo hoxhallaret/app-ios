@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0}html,body{width:1024px;height:1024px;overflow:hidden;background:#000}
+svg.v{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#b9500c"/></radialGradient>
+  <filter id="b110" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="110"/></filter>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="40" stdDeviation="30" flood-color="#5a2200" flood-opacity=".5"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+  <!-- kufi silhouette mask -->
+  <mask id="km" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#white)"/>
+  </mask>
+  <filter id="white" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+  <!-- rim: silhouette minus eroded silhouette -->
+  <filter id="rim" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="a"/>
+    <feMorphology in="a" operator="erode" radius="7" result="e"/>
+    <feComposite in="a" in2="e" operator="out" result="r"/>
+    <feGaussianBlur in="r" stdDeviation="2.5"/>
+  </filter>
+  <filter id="plastic" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="2.2" result="s"/>
+    <feComponentTransfer in="s"><feFuncR type="linear" slope="1.08" intercept="0.02"/><feFuncG type="linear" slope="1.08" intercept="0.02"/><feFuncB type="linear" slope="1.08" intercept="0.02"/></feComponentTransfer>
+  </filter>
+  <radialGradient id="spec" cx="34%" cy="18%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#002418" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".38"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset=".54" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="greenUp" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#ffc58a" stop-opacity="0"/><stop offset="1" stop-color="#ffc58a" stop-opacity=".22"/></linearGradient>
+</defs></svg>
+
+<!-- 1 SHKËLQIM -->
+<svg class="v" id="v1" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <ellipse cx="512" cy="470" rx="330" ry="230" fill="#ffe2b8" opacity=".45" filter="url(#b110)"/>
+  <image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#sh)"/>
+  <g mask="url(#km)">
+    <rect width="1024" height="1024" fill="url(#shade)" opacity=".3"/>
+    <rect x="142" y="254" width="740" height="556" fill="url(#spec)" style="mix-blend-mode:screen"/>
+    <rect x="142" y="254" width="740" height="556" fill="url(#streak)" style="mix-blend-mode:screen" transform="rotate(-18 512 530)"/>
+    <rect width="1024" height="1024" fill="url(#greenUp)" style="mix-blend-mode:screen"/>
+  </g>
+  <image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#rim)" opacity=".85" style="mix-blend-mode:screen"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- 2 XHAM -->
+<svg class="v" id="v2" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <ellipse cx="512" cy="470" rx="330" ry="230" fill="#ffe2b8" opacity=".55" filter="url(#b110)"/>
+  <g filter="url(#sh)"><image href="kufi.png" x="142" y="254" width="740" height="556" opacity=".0"/></g>
+  <g mask="url(#km)">
+    <rect width="1024" height="1024" fill="#e6fff6" opacity=".28"/>
+    <image href="kufi.png" x="142" y="254" width="740" height="556" opacity=".75"/>
+    <rect width="1024" height="1024" fill="url(#greenUp)" style="mix-blend-mode:screen"/>
+    <rect x="142" y="254" width="740" height="556" fill="url(#spec)" style="mix-blend-mode:screen"/>
+    <rect x="142" y="254" width="740" height="556" fill="url(#streak)" style="mix-blend-mode:screen" transform="rotate(-18 512 530)"/>
+  </g>
+  <image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#rim)" style="mix-blend-mode:screen"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+
+<!-- 3 PLASTIKË -->
+<svg class="v" id="v3" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <ellipse cx="512" cy="470" rx="330" ry="230" fill="#ffe2b8" opacity=".45" filter="url(#b110)"/>
+  <g filter="url(#sh)"><image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#plastic)"/></g>
+  <g mask="url(#km)">
+    <rect width="1024" height="1024" fill="url(#shade)" opacity=".35"/>
+    <ellipse cx="400" cy="390" rx="230" ry="95" fill="#fff" opacity=".75" transform="rotate(-14 400 390)" style="filter:blur(18px)"/>
+    <ellipse cx="380" cy="372" rx="120" ry="34" fill="#fff" opacity=".9" transform="rotate(-14 380 372)" style="filter:blur(6px)"/>
+    <rect width="1024" height="1024" fill="url(#greenUp)" style="mix-blend-mode:screen"/>
+  </g>
+  <image href="kufi.png" x="142" y="254" width="740" height="556" filter="url(#rim)" opacity=".7" style="mix-blend-mode:screen"/>
+  <rect width="1024" height="1024" filter="url(#grain)"/>
+</svg>
+<script>document.getElementById('v'+(location.hash.slice(1)||'1')).style.display='block'</script>
+</body></html>
