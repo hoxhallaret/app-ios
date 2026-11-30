@@ -71,10 +71,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     /// store, so a copy in the temporary folder is attached each time.
     static func prayerIcon(_ key: String) -> UNNotificationAttachment? {
         guard key.range(of: "^[a-z]{3,10}$", options: .regularExpression) != nil,
-              let src = Bundle.main.url(forResource: key, withExtension: "png", subdirectory: "www/img/notif") else { return nil }
+              let www = Bundle.main.url(forResource: "www", withExtension: nil) else { return nil }
+        let src = www.appendingPathComponent("img/notif/\(key).png")
+        guard FileManager.default.fileExists(atPath: src.path) else { NSLog("HXTEST icon missing: \(src.path)"); return nil }
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("hx-\(key)-\(UUID().uuidString).png")
-        do { try FileManager.default.copyItem(at: src, to: tmp); return try UNNotificationAttachment(identifier: key, url: tmp, options: nil) }
-        catch { return nil }
+        do {
+            try FileManager.default.copyItem(at: src, to: tmp)
+            let a = try UNNotificationAttachment(identifier: key, url: tmp, options: nil)
+            NSLog("HXTEST icon attached: \(key)"); return a
+        } catch { NSLog("HXTEST icon error: \(error)"); return nil }
     }
 
     // MARK: - Links
