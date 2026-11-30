@@ -3,7 +3,7 @@
 # Colours and the prayer notification are taken on the big iPhone only. Usage: bash ci/ios_shots.sh APP_PATH
 set -u
 APP="$1"; B=com.hoxhallarettane.app; mkdir -p shots
-brew tap wix/brew >/dev/null 2>&1 && brew install applesimutils >/dev/null 2>&1 || true
+brew tap wix/brew 2>&1 | tail -2; HOMEBREW_NO_AUTO_UPDATE=1 brew install wix/brew/applesimutils 2>&1 | tail -3; which applesimutils || echo "no applesimutils"
 xcrun simctl list devicetypes | grep -E "iPhone" | sed 's/^/  /' | head -40
 RT=$(xcrun simctl list runtimes | grep -E "^iOS" | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9-]+")
 echo "runtime: $RT"; xcrun simctl list runtimes | grep -E "^iOS"
