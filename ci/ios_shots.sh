@@ -36,7 +36,7 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
     sleep 2; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1b.png" >/dev/null
     # lock the phone (Simulator: Device > Lock, Cmd+L) before the second notification arrives
     open -a Simulator --args -CurrentDeviceUDID "$DEV" || true; sleep 4
-    osascript -e 'tell application "Simulator" to activate' -e 'delay 1'       -e 'tell application "System Events" to keystroke "l" using command down' || echo "could not lock"
+    timeout 25 osascript -e 'tell application "Simulator" to activate' -e 'delay 1'       -e 'tell application "System Events" to keystroke "l" using command down' || echo "could not lock"
     sleep 9; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-2-ekran-i-kycur.png" >/dev/null
     sleep 3; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-3-ekran-i-kycur.png" >/dev/null
     xcrun simctl spawn "$DEV" log show --last 2m --predicate 'eventMessage CONTAINS "HXTEST"' 2>/dev/null | tail -3
@@ -44,7 +44,9 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
   xcrun simctl shutdown "$DEV" || true
 }
 run_device "iPhone 16 Pro Max" promax full
-run_device "iPhone 16" iphone16 basic
-run_device "iPhone SE (3rd generation)" se basic
-run_device "iPhone 13 mini" mini basic
+if [ "${ONLY_BIG:-0}" != 1 ]; then
+  run_device "iPhone 16" iphone16 basic
+  run_device "iPhone SE (3rd generation)" se basic
+  run_device "iPhone 13 mini" mini basic
+fi
 ls -la shots

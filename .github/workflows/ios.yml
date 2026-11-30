@@ -2,7 +2,11 @@ name: iOS build + screenshots
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only_big:
+        description: 'Only the big iPhone (faster)'
+        default: '0'
 
 jobs:
   build:
@@ -46,9 +50,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build | tail -40
 
       - name: Screenshots on several iPhones
+        env: { ONLY_BIG: '${{ github.event.inputs.only_big || 0 }}' }
         run: bash ci/ios_shots.sh "$(find build/Build/Products -maxdepth 2 -name '*.app' | head -1)"
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: screenshots
           path: shots
