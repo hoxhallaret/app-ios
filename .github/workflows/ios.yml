@@ -7,7 +7,7 @@ on:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +23,16 @@ jobs:
             --exclude 'sitemap.xml' --exclude 'robots.txt' --exclude 'CNAME' site/ www/
           du -sh www
 
+      # Older iPhones (iOS 15-16, Safari 15-16): the same fallbacks as Android, only in the app's copy
+      - name: Make the page work on older iPhones
+        run: |
+          set -e
+          python3 tools/oldwebview.py www/style.css
+          for f in $(find www -name '*.js'); do
+            npx -y esbuild@0.24.0 "$f" --target=safari15 --charset=utf8 --legal-comments=inline --log-level=warning --outfile="$f.tmp"
+            mv "$f.tmp" "$f"
+          done
+
       - name: Generate Xcode project
         run: |
           brew install xcodegen
@@ -35,45 +45,8 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build | tail -40
 
-      - name: Screenshots in the simulator
-        run: |
-          set -e
-          DEV=$(xcrun simctl create shots "iPhone 16 Pro Max")
-          xcrun simctl boot "$DEV"
-          xcrun simctl bootstatus "$DEV" -b
-          xcrun simctl ui "$DEV" appearance dark || true
-          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-          APP=$(find build/Build/Products -maxdepth 2 -name "*.app" | head -1)
-          xcrun simctl install "$DEV" "$APP"
-          mkdir -p shots
-          B=com.hoxhallarettane.app
-          brew tap wix/brew >/dev/null 2>&1 && brew install applesimutils >/dev/null 2>&1 || true
-          applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || true
-          # first start: the welcome step with language and the app colours
-          xcrun simctl launch "$DEV" $B -startHash kreu; sleep 20
-          xcrun simctl io "$DEV" screenshot "shots/0-hapja-e-pare.png"
-          for h in kreu namazi mushaf mushaf-3 hadithe kuran dhikri numeruesi kibla video; do
-            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash "$h" -startQuery noonb
-            sleep 9
-            xcrun simctl io "$DEV" screenshot "shots/$h.png"
-          done
-          # some of the app colours (same as Android)
-          for p in kuqe pink zezepink jeshile verdhe det perendim zeze; do
-            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash kreu -startQuery "noonb&pal=$p"; sleep 9
-            xcrun simctl io "$DEV" screenshot "shots/ngjyra-$p-kreu.png"
-            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash namazi -startQuery "noonb&pal=$p"; sleep 8
-            xcrun simctl io "$DEV" screenshot "shots/ngjyra-$p-namazi.png"
-          done
-          # the prayer-time notification as the iPhone shows it (same title and text the app schedules)
-          xcrun simctl terminate "$DEV" $B || true
-          xcrun simctl launch "$DEV" com.apple.Preferences || true; sleep 4
-          printf '%s' '{"aps":{"alert":{"title":"🌇 Akshami 16:16","body":"Ezani po thërret · Strugë"},"sound":"default"}}' > n1.json
-          printf '%s' '{"aps":{"alert":{"title":"🌄 Dhikri i mëngjesit","body":"Pas namazit të sabahut, koha për dhikrin e mëngjesit."},"sound":"default"}}' > n2.json
-          xcrun simctl push "$DEV" $B n1.json; sleep 2
-          xcrun simctl io "$DEV" screenshot "shots/njoftimi-1.png"
-          sleep 6; xcrun simctl push "$DEV" $B n2.json; sleep 2
-          xcrun simctl io "$DEV" screenshot "shots/njoftimi-2.png"
-          ls -la shots
+      - name: Screenshots on several iPhones
+        run: bash ci/ios_shots.sh "$(find build/Build/Products -maxdepth 2 -name '*.app' | head -1)"
 
       - uses: actions/upload-artifact@v4
         with:
