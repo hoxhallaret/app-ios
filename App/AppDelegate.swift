@@ -22,10 +22,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         let c = UNUserNotificationCenter.current()
         c.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             NSLog("HXTEST notification permission: \(granted)")
-            let items: [(String, String, Double)] = [("🌇 Akshami 16:16", "Ezani po thërret · Strugë", 6),
-                                                     ("🌄 Dhikri i mëngjesit", "Pas namazit të sabahut, koha për dhikrin e mëngjesit.", 22)]
+            let items: [(String, String, Double, String)] = [("Akshami 16:16", "Ezani po thërret · Strugë", 6, "akshami"),
+                                                     ("Dhikri i mëngjesit", "Pas namazit të sabahut, koha për dhikrin e mëngjesit.", 22, "dhikrm")]
             for (i, it) in items.enumerated() {
                 let n = UNMutableNotificationContent(); n.title = it.0; n.body = it.1; n.sound = .default
+                if let a = WebViewController.prayerIcon(it.3) { n.attachments = [a] }
                 c.add(UNNotificationRequest(identifier: "hxtest-\(i)", content: n,
                                             trigger: UNTimeIntervalNotificationTrigger(timeInterval: it.2, repeats: false)))
             }

@@ -67,6 +67,16 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         web.load(URLRequest(url: URL(string: "\(Self.scheme)://app/index.html\(q)#\(hash)")!))
     }
 
+    /// The prayer's own icon (www/img/notif/<key>.png) as a notification picture. iOS moves the attached file into its
+    /// store, so a copy in the temporary folder is attached each time.
+    static func prayerIcon(_ key: String) -> UNNotificationAttachment? {
+        guard key.range(of: "^[a-z]{3,10}$", options: .regularExpression) != nil,
+              let src = Bundle.main.url(forResource: key, withExtension: "png", subdirectory: "www/img/notif") else { return nil }
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("hx-\(key)-\(UUID().uuidString).png")
+        do { try FileManager.default.copyItem(at: src, to: tmp); return try UNNotificationAttachment(identifier: key, url: tmp, options: nil) }
+        catch { return nil }
+    }
+
     // MARK: - Links
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -162,6 +172,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                     c.body = (it["body"] as? String) ?? ""
                     c.sound = withSound ? .default : nil
                     c.userInfo = ["hash": (it["hash"] as? String) ?? "namazi"]   // page to open when tapped
+                    if let ik = it["icon"] as? String, let a = Self.prayerIcon(ik) { c.attachments = [a] }   // our prayer icon (right side)
                     let date = Date(timeIntervalSince1970: at)
                     let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
                     let req = UNNotificationRequest(identifier: "namaz-\(Int(at))", content: c,
