@@ -12,7 +12,24 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         w.rootViewController = WebViewController()
         w.makeKeyAndVisible()
         window = w
+        if UserDefaults.standard.bool(forKey: "testNotif") { testNotifications() }
         return true
+    }
+
+    /// Automatic screenshots only (launch argument `-testNotif YES`): the same prayer notification the page schedules,
+    /// shown a few seconds after start, so the simulator can photograph it. Real users never pass this argument.
+    private func testNotifications() {
+        let c = UNUserNotificationCenter.current()
+        c.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+            NSLog("HXTEST notification permission: \(granted)")
+            let items: [(String, String, Double)] = [("🌇 Akshami 16:16", "Ezani po thërret · Strugë", 6),
+                                                     ("🌄 Dhikri i mëngjesit", "Pas namazit të sabahut, koha për dhikrin e mëngjesit.", 16)]
+            for (i, it) in items.enumerated() {
+                let n = UNMutableNotificationContent(); n.title = it.0; n.body = it.1; n.sound = .default
+                c.add(UNNotificationRequest(identifier: "hxtest-\(i)", content: n,
+                                            trigger: UNTimeIntervalNotificationTrigger(timeInterval: it.2, repeats: false)))
+            }
+        }
     }
 
     /// Show the prayer notification even while the app is open.

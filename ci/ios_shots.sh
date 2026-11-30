@@ -13,7 +13,7 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
   xcrun simctl ui "$DEV" appearance dark || true
   xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   xcrun simctl install "$DEV" "$APP"
-  applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES >/dev/null 2>&1 || true
+  applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || echo "applesimutils failed"
   xcrun simctl launch "$DEV" $B -startHash kreu >/dev/null; sleep 20
   xcrun simctl io "$DEV" screenshot "shots/$2-0-hapja-e-pare.png" >/dev/null
   for h in kreu namazi mushaf-3 hadithe dhikri numeruesi video; do
@@ -27,13 +27,15 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
       xcrun simctl launch --terminate-running-process "$DEV" $B -startHash namazi -startQuery "noonb&pal=$p" >/dev/null; sleep 7
       xcrun simctl io "$DEV" screenshot "shots/$2-ngjyra-$p-namazi.png" >/dev/null
     done
-    # the prayer-time notification as the iPhone shows it (same title and text the app schedules)
+    # the prayer-time notification as the iPhone shows it: the app asks for permission and schedules it itself
     xcrun simctl terminate "$DEV" $B || true
-    xcrun simctl launch "$DEV" com.apple.Preferences >/dev/null || true; sleep 4
-    printf '%s' '{"aps":{"alert":{"title":"🌇 Akshami 16:16","body":"Ezani po thërret · Strugë"},"sound":"default"}}' > n1.json
-    printf '%s' '{"aps":{"alert":{"title":"🌄 Dhikri i mëngjesit","body":"Pas namazit të sabahut, koha për dhikrin e mëngjesit."},"sound":"default"}}' > n2.json
-    xcrun simctl push "$DEV" $B n1.json; sleep 2; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1.png" >/dev/null
-    sleep 6; xcrun simctl push "$DEV" $B n2.json; sleep 2; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-2.png" >/dev/null
+    applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || echo "applesimutils failed"
+    xcrun simctl launch "$DEV" $B -startHash kreu -startQuery noonb -testNotif YES >/dev/null; sleep 4
+    xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-0-leja.png" >/dev/null
+    sleep 4; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1.png" >/dev/null
+    sleep 2; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1b.png" >/dev/null
+    sleep 8; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-2.png" >/dev/null
+    xcrun simctl spawn "$DEV" log show --last 2m --predicate 'eventMessage CONTAINS "HXTEST"' 2>/dev/null | tail -3
   fi
   xcrun simctl shutdown "$DEV" || true
 }
