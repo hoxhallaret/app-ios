@@ -46,12 +46,33 @@ jobs:
           APP=$(find build/Build/Products -maxdepth 2 -name "*.app" | head -1)
           xcrun simctl install "$DEV" "$APP"
           mkdir -p shots
-          xcrun simctl launch "$DEV" com.hoxhallarettane.app -startHash kreu; sleep 15   # first launch warms up
-          for h in kreu mushaf mushaf-3 hadithe kuran dhikri numeruesi kibla video thenie studio; do
-            xcrun simctl launch --terminate-running-process "$DEV" com.hoxhallarettane.app -startHash "$h"
+          B=com.hoxhallarettane.app
+          brew tap wix/brew >/dev/null 2>&1 && brew install applesimutils >/dev/null 2>&1 || true
+          applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || true
+          # first start: the welcome step with language and the app colours
+          xcrun simctl launch "$DEV" $B -startHash kreu; sleep 20
+          xcrun simctl io "$DEV" screenshot "shots/0-hapja-e-pare.png"
+          for h in kreu namazi mushaf mushaf-3 hadithe kuran dhikri numeruesi kibla video; do
+            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash "$h" -startQuery noonb
             sleep 9
             xcrun simctl io "$DEV" screenshot "shots/$h.png"
           done
+          # some of the app colours (same as Android)
+          for p in kuqe pink zezepink jeshile verdhe det perendim zeze; do
+            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash kreu -startQuery "noonb&pal=$p"; sleep 9
+            xcrun simctl io "$DEV" screenshot "shots/ngjyra-$p-kreu.png"
+            xcrun simctl launch --terminate-running-process "$DEV" $B -startHash namazi -startQuery "noonb&pal=$p"; sleep 8
+            xcrun simctl io "$DEV" screenshot "shots/ngjyra-$p-namazi.png"
+          done
+          # the prayer-time notification as the iPhone shows it (same title and text the app schedules)
+          xcrun simctl terminate "$DEV" $B || true
+          xcrun simctl launch "$DEV" com.apple.Preferences || true; sleep 4
+          printf '%s' '{"aps":{"alert":{"title":"🌇 Akshami 16:16","body":"Ezani po thërret · Strugë"},"sound":"default"}}' > n1.json
+          printf '%s' '{"aps":{"alert":{"title":"🌄 Dhikri i mëngjesit","body":"Pas namazit të sabahut, koha për dhikrin e mëngjesit."},"sound":"default"}}' > n2.json
+          xcrun simctl push "$DEV" $B n1.json; sleep 2
+          xcrun simctl io "$DEV" screenshot "shots/njoftimi-1.png"
+          sleep 6; xcrun simctl push "$DEV" $B n2.json; sleep 2
+          xcrun simctl io "$DEV" screenshot "shots/njoftimi-2.png"
           ls -la shots
 
       - uses: actions/upload-artifact@v4

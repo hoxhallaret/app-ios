@@ -62,7 +62,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
         // `-startHash kibla` (launch argument) opens a given page; used for App Store screenshots.
         let hash = UserDefaults.standard.string(forKey: "startHash") ?? "kreu"
-        web.load(URLRequest(url: URL(string: "\(Self.scheme)://app/index.html#\(hash)")!))
+        // `-startQuery noonb` (launch argument, automatic screenshots only): skip the first-run steps
+        let q = UserDefaults.standard.string(forKey: "startQuery").map { "?" + $0 } ?? ""
+        web.load(URLRequest(url: URL(string: "\(Self.scheme)://app/index.html\(q)#\(hash)")!))
     }
 
     // MARK: - Links
