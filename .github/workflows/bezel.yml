@@ -11,10 +11,12 @@ jobs:
         run: |
           curl -sL -o b.dmg https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-17.dmg
           ls -la b.dmg
-          hdiutil attach b.dmg -nobrowse -mountpoint /tmp/bz
+          # the owner accepted the Apple Design Resources license (30 Nov 2026)
+          yes | PAGER=cat hdiutil attach b.dmg -nobrowse -mountpoint /tmp/bz > /dev/null
           find /tmp/bz -type f | sed 's|/tmp/bz/||' | head -200
           mkdir -p out
           find /tmp/bz -type f -iname '*.png' -ipath '*pro max*' -exec cp {} out/ \;
+          [ "$(ls out | wc -l)" -gt 0 ] || find /tmp/bz -type f -iname '*.png' -ipath '*17*pro*' -exec cp {} out/ \;
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: bezel-17-pro-max, path: out }
