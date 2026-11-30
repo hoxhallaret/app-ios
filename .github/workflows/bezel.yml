@@ -1,0 +1,20 @@
+name: Apple bezel (iPhone 17 Pro Max)
+# Run by hand: gets Apple's official product bezel pack (developer.apple.com/design/resources) on the Mac runner
+# and keeps only the iPhone 17 Pro Max PNGs, for App Store marketing pictures.
+on: { workflow_dispatch: {} }
+jobs:
+  bezel:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Download and open the pack
+        run: |
+          curl -sL -o b.dmg https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-17.dmg
+          ls -la b.dmg
+          hdiutil attach b.dmg -nobrowse -mountpoint /tmp/bz
+          find /tmp/bz -type f | sed 's|/tmp/bz/||' | head -200
+          mkdir -p out
+          find /tmp/bz -type f -iname '*.png' -ipath '*pro max*' -exec cp {} out/ \;
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: bezel-17-pro-max, path: out }
