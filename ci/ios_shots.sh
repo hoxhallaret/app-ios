@@ -32,9 +32,13 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
     applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || echo "applesimutils failed"
     xcrun simctl launch "$DEV" $B -startHash kreu -startQuery noonb -testNotif YES >/dev/null; sleep 4
     xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-0-leja.png" >/dev/null
-    sleep 4; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1.png" >/dev/null
+    sleep 3; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1.png" >/dev/null
     sleep 2; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-1b.png" >/dev/null
-    sleep 8; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-2.png" >/dev/null
+    # lock the phone (Simulator: Device > Lock, Cmd+L) before the second notification arrives
+    open -a Simulator --args -CurrentDeviceUDID "$DEV" || true; sleep 4
+    osascript -e 'tell application "Simulator" to activate' -e 'delay 1'       -e 'tell application "System Events" to keystroke "l" using command down' || echo "could not lock"
+    sleep 9; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-2-ekran-i-kycur.png" >/dev/null
+    sleep 3; xcrun simctl io "$DEV" screenshot "shots/$2-njoftimi-3-ekran-i-kycur.png" >/dev/null
     xcrun simctl spawn "$DEV" log show --last 2m --predicate 'eventMessage CONTAINS "HXTEST"' 2>/dev/null | tail -3
   fi
   xcrun simctl shutdown "$DEV" || true
