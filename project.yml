@@ -41,6 +41,6 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIViewControllerBasedStatusBarAppearance: true
-        NSLocationWhenInUseUsageDescription: "Lokacioni përdoret vetëm për të gjetur drejtimin e kiblës. Nuk ruhet dhe nuk dërgohet askund."
+        NSLocationWhenInUseUsageDescription: "Lokacioni përdoret vetëm për drejtimin e kiblës dhe për të gjetur qytetin më të afërt për kohët e namazit. Nuk dërgohet askund."
         NSPhotoLibraryAddUsageDescription: "Për t'i ruajtur në galeri fotot me hadithe dhe ajete që krijoni."
     scheme: {}
