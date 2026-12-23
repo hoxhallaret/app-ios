@@ -16,6 +16,10 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
   applesimutils --byId "$DEV" --bundle $B --setPermissions notifications=YES || echo "applesimutils failed"
   xcrun simctl launch "$DEV" $B -startHash kreu >/dev/null; sleep 20
   xcrun simctl io "$DEV" screenshot "shots/$2-0-hapja-e-pare.png" >/dev/null
+  # the home / lock screen widget views in their real sizes, and the app icon on the home screen
+  xcrun simctl launch --terminate-running-process "$DEV" $B -widgetPreview YES >/dev/null; sleep 4
+  xcrun simctl io "$DEV" screenshot "shots/$2-widget.png" >/dev/null
+  xcrun simctl terminate "$DEV" $B; sleep 3; xcrun simctl io "$DEV" screenshot "shots/$2-ikona.png" >/dev/null
   for h in kreu namazi mushaf-3 hadithe dhikri numeruesi video; do
     xcrun simctl launch --terminate-running-process "$DEV" $B -startHash "$h" -startQuery noonb >/dev/null; sleep 9
     xcrun simctl io "$DEV" screenshot "shots/$2-$h.png" >/dev/null

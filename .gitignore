@@ -4,3 +4,6 @@ build/
 shots/
 design/*.png
 !design/kufi.png
+App/*.entitlements
+Widget/*.entitlements
+Widget/Info.plist

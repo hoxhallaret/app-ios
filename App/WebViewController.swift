@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import WidgetKit
 import CoreLocation
 import SafariServices
 import UserNotifications
@@ -148,6 +149,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             scheduleNotifications(on: (m["on"] as? Bool) ?? false,
                                   withSound: (m["vib"] as? Bool) ?? true,
                                   items: (m["items"] as? [[String: Any]]) ?? [])
+        case "widget":          // the table of the chosen city for the home / lock screen widget
+            PrayerTable.save(m); WidgetCenter.shared.reloadAllTimelines()
         case "theme":
             lightTheme = (m["light"] as? Bool) ?? false
             let bg = lightTheme ? lightBg : darkBg
@@ -167,7 +170,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             guard on else { return }
             center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
                 guard granted else {
-                    DispatchQueue.main.async { self.js("window.HX&&window.HX.toast&&window.HX.toast('Lejo njoftimet te Settings → Hoxhallarët')") }
+                    DispatchQueue.main.async { self.js("window.HX&&window.HX.toast&&window.HX.toast('Lejo njoftimet te Settings → Hoxhallarët Tanë')") }
                     return
                 }
                 for it in items.prefix(60) {
@@ -175,7 +178,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                     let c = UNMutableNotificationContent()
                     c.title = title
                     c.body = (it["body"] as? String) ?? ""
-                    c.sound = withSound ? .default : nil
+                    // user 9 Dec 2026: with sound on, the prayer notification calls the ezan (App/ezan.wav = first 30 s:
+                    // iOS plays at most 30 s of a notification sound); other reminders keep the normal sound
+                    let ez = ((it["ez"] as? Int) ?? 0) == 1
+                    c.sound = withSound ? (ez ? UNNotificationSound(named: UNNotificationSoundName("ezan.wav")) : .default) : nil
                     c.userInfo = ["hash": (it["hash"] as? String) ?? "namazi"]   // page to open when tapped
                     if let ik = it["icon"] as? String, let a = Self.prayerIcon(ik) { c.attachments = [a] }   // our prayer icon (right side)
                     let date = Date(timeIntervalSince1970: at)
