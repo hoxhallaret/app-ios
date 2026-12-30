@@ -3,6 +3,7 @@ import WebKit
 import WidgetKit
 import CoreLocation
 import SafariServices
+import AVFoundation
 import UserNotifications
 
 /// Shows the bundled Hoxhallarët Tanë site (works offline) and gives it native
@@ -30,6 +31,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         super.viewDidLoad()
         NotificationCenter.default.addObserver(self, selector: #selector(openFromNotification(_:)), name: Notification.Name("hxOpenHash"), object: nil)
         view.backgroundColor = darkBg
+        // the recitation is heard also with the mute switch on and goes on when the screen is off
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
 
         let cfg = WKWebViewConfiguration()
         let www = Bundle.main.url(forResource: "www", withExtension: nil)!
@@ -37,7 +40,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         cfg.allowsInlineMediaPlayback = true
         cfg.mediaTypesRequiringUserActionForPlayback = []
         let uc = WKUserContentController()
-        uc.addUserScript(WKUserScript(source: bridgeJS, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        uc.addUserScript(WKUserScript(source: bridgeJS + ";window.HX_EKRAN=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         uc.add(WeakHandler(self), name: "hx")
         cfg.userContentController = uc
 
@@ -151,6 +154,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                                   items: (m["items"] as? [[String: Any]]) ?? [])
         case "widget":          // the table of the chosen city for the home / lock screen widget
             PrayerTable.save(m); WidgetCenter.shared.reloadAllTimelines()
+        case "ekran":           // short ayat / hadith for the lock screen and home screen
+            AyahScreen.save(m); WidgetCenter.shared.reloadTimelines(ofKind: "AyahWidget")
         case "theme":
             lightTheme = (m["light"] as? Bool) ?? false
             let bg = lightTheme ? lightBg : darkBg
@@ -262,7 +267,7 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         "json": "application/json", "webmanifest": "application/manifest+json", "png": "image/png", "jpg": "image/jpeg",
         "jpeg": "image/jpeg", "webp": "image/webp", "svg": "image/svg+xml", "gif": "image/gif", "ico": "image/x-icon",
         "woff": "font/woff", "woff2": "font/woff2", "ttf": "font/ttf", "otf": "font/otf", "txt": "text/plain; charset=utf-8",
-        "xml": "application/xml", "mp3": "audio/mpeg", "mp4": "video/mp4",
+        "xml": "application/xml", "mp3": "audio/mpeg", "m4a": "audio/mp4", "mp4": "video/mp4",
     ]
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {

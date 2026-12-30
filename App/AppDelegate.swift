@@ -20,7 +20,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
     /// a tap on the widget opens the prayer times
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
         guard url.scheme == "hoxhallaret-app" else { return false }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { NotificationCenter.default.post(name: Notification.Name("hxOpenHash"), object: "namazi") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { NotificationCenter.default.post(name: Notification.Name("hxOpenHash"), object: url.host == "kreu" ? "kreu" : "namazi") }
         return true
     }
 
@@ -79,6 +79,8 @@ private struct WidgetPreview: View {
                     PrayerSmall(s: st(false), now: Date()).padding(16).frame(width: 170, height: 170).background(PrayerBack(bg: st(false).bg)).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                     PrayerLock(s: st(false)).foregroundColor(.white).frame(width: 170, height: 76)
                 }
+                AyahHome(head: "El-Ahzab 33:70", text: "O besimtarë, frikësojuni Allahut dhe thoni vetëm të vërtetën.", next: "Jacia 17:53", small: false).padding(16).frame(width: 364, height: 170).background(PrayerBack(bg: st(false).bg)).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                AyahLock(head: "El-Ahzab 33:70", text: "O besimtarë, frikësojuni Allahut dhe thoni vetëm të vërtetën.").foregroundColor(.white).frame(width: 170, height: 76)
             }
         }
     }

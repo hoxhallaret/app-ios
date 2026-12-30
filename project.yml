@@ -44,6 +44,7 @@ targets:
         LSRequiresIPhoneOS: true
         CFBundleURLTypes: [{ CFBundleURLName: widget, CFBundleURLSchemes: [hoxhallaret-app] }]
         ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [audio]
         UIRequiresFullScreen: true
         UILaunchScreen:
           UIColorName: LaunchBg

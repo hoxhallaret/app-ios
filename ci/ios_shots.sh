@@ -25,7 +25,7 @@ run_device() {   # $1 = device type name, $2 = short name, $3 = full (colours + 
     xcrun simctl io "$DEV" screenshot "shots/$2-$h.png" >/dev/null
   done
   if [ "$3" = full ]; then
-    for p in kuqe pink zezepink jeshile verdhe det perendim zeze; do
+    for p in zeze bardhe roze mint metal smerald tyrkez vjollce baker celik perendim; do
       xcrun simctl launch --terminate-running-process "$DEV" $B -startHash kreu -startQuery "noonb&pal=$p" >/dev/null; sleep 8
       xcrun simctl io "$DEV" screenshot "shots/$2-ngjyra-$p-kreu.png" >/dev/null
       xcrun simctl launch --terminate-running-process "$DEV" $B -startHash namazi -startQuery "noonb&pal=$p" >/dev/null; sleep 7

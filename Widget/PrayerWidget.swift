@@ -41,7 +41,6 @@ struct PrayerWidgetView: View {
     }
 }
 
-@main
 struct PrayerWidget: Widget {
     private var families: [WidgetFamily] {
         if #available(iOS 16.0, *) { return [.systemMedium, .systemSmall, .accessoryRectangular, .accessoryInline] }
