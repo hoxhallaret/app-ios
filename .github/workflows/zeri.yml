@@ -1,0 +1,16 @@
+name: Prova e zerit (Safari)
+on: { push: { branches: [prova-zeri] } }
+jobs:
+  zeri:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (brew install --cask blackhole-2ch && sudo killall coreaudiod) > /dev/null 2>&1 || true
+          python3 -m venv v && ./v/bin/pip -q install playwright && ./v/bin/playwright install webkit > /dev/null
+          system_profiler SPAudioDataType | head -20
+          ./v/bin/python zeri_mac.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: zeri, path: out }
