@@ -8,7 +8,8 @@ struct AyahScreen {
 
     init?(_ m: [String: Any]) {
         guard let i = m["i"] as? [[String]] else { return nil }
-        let ok = i.filter { $0.count == 2 }
+        let v = m["v"] as? String == ajeteV          // Arabic only in the letters of our own font
+        let ok = i.filter { $0.count >= 2 }.map { v ? $0 : Array($0.prefix(2)) }
         guard !ok.isEmpty else { return nil }
         items = ok; bg = m["bg"] as? String ?? "#0E3A5A"
         every = min(24, max(1, (m["e"] as? NSNumber)?.doubleValue ?? 3)) * 3600
@@ -47,28 +48,37 @@ private func headText(_ h: String, _ size: CGFloat) -> Text {
     return Text(String(h[..<r.lowerBound])).font(hxFont(size, true, h)) + Text(String(h[r.lowerBound...])).font(hxFont(size, false, h))
 }
 
-/// home screen (small and medium): the source small, the text as big as it fits, the next prayer
+/// home screen (small and medium). User 30 Dec 2026: only the source and the words, all in the middle, close lines, no prayer times;
+/// an ayah has its Arabic (the Mushaf letters of Fonts/HxAjete.ttf) above the translation, a hadith is only Albanian
 struct AyahHome: View {
-    let head: String, text: String, next: String?, small: Bool
+    let head: String, text: String, ar: String, small: Bool
+    private func words(_ k: CGFloat) -> some View {
+        let s = (small ? 15 : ar.isEmpty ? 21 : 18) * k
+        return VStack(spacing: s * 0.35) {
+            if !ar.isEmpty { Text(ar).font(.custom("HxAjete", fixedSize: s * 1.5)).environment(\._lineHeightMultiple, 0.9).fixedSize(horizontal: false, vertical: true) }
+            ayahText(text, s).foregroundStyle(hxShine).environment(\._lineHeightMultiple, 0.84).fixedSize(horizontal: false, vertical: true)
+        }.multilineTextAlignment(.center).frame(maxWidth: .infinity)
+    }
     var body: some View {
-        // user 30 Dec 2026: everything in the middle: the source, the words, the next prayer
-        VStack(alignment: .center, spacing: 0) {
-            headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.7)
-            Spacer(minLength: small ? 7 : 10)
-            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).multilineTextAlignment(.center).environment(\._lineHeightMultiple, 0.84).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .center)
-            Spacer(minLength: small ? 0 : 10)
-            if !small, let n = next { lastBold(n, 13).lineLimit(1) }
+        VStack(spacing: 0) {
+            headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.6)
+            Spacer(minLength: 5)
+            if #available(iOS 16.0, *) {
+                ViewThatFits(in: .vertical) { words(1); words(0.92); words(0.85); words(0.78); words(0.71); words(0.64); words(0.57); words(0.5) }
+            } else { words(text.count > 90 ? 0.6 : 0.75) }
+            Spacer(minLength: 0)
         }.frame(maxWidth: .infinity, maxHeight: .infinity).foregroundColor(.white)
     }
 }
 
-/// lock screen (iOS 16+): the phone colours it itself
+/// lock screen (iOS 16+): the phone colours it itself. The place is very small: a short ayah has its Arabic too, a longer one only the translation
 struct AyahLock: View {
-    let head: String, text: String
+    let head: String, text: String, ar: String
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            headText(head, 12).lineLimit(1).minimumScaleFactor(0.7)
+        VStack(spacing: 1) {
+            headText(head, 12).lineLimit(1).minimumScaleFactor(0.6)
+            if !ar.isEmpty && text.count <= 62 { Text(ar).font(.custom("HxAjete", fixedSize: 17)).lineLimit(1).minimumScaleFactor(0.5) }
             ayahText(text, 14).lineLimit(4).minimumScaleFactor(0.62)
-        }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }.multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
