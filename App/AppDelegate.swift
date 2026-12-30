@@ -79,7 +79,6 @@ private struct WidgetPreview: View {
                     PrayerLock(s: st(false)).foregroundColor(.white).frame(width: 170, height: 76)
                 }
                 AyahHome(head: "El-Ahzab 33:70", text: "O besimtarë, frikësojuni Allahut dhe thoni vetëm të vërtetën.", ar: ajeteSample, small: false).padding(16).frame(width: 364, height: 170).background(PrayerBack()).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous)).containerShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                AyahLock(head: "El-Ahzab 33:70", text: "O besimtarë, frikësojuni Allahut dhe thoni vetëm të vërtetën.", ar: ajeteSample).foregroundColor(.white).frame(width: 170, height: 76)
             }
         }
     }

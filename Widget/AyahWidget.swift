@@ -24,25 +24,17 @@ struct AyahProvider: TimelineProvider {
 struct AyahWidgetView: View {
     @Environment(\.widgetFamily) var family
     let e: AyahEntry
-    private var lock: Bool { if #available(iOS 16.0, *) { return family == .accessoryRectangular }; return false }
-    @ViewBuilder private var content: some View {
-        if lock { AyahLock(head: e.head, text: e.text, ar: e.ar) } else { AyahHome(head: e.head, text: e.text, ar: e.ar, small: family == .systemSmall) }
-    }
+    private var content: some View { AyahHome(head: e.head, text: e.text, ar: e.ar, small: family == .systemSmall) }
     var body: some View {
-        if #available(iOS 17.0, *) { content.containerBackground(for: .widget) { if !lock { PrayerBack() } } }
-        else if lock { content }
+        if #available(iOS 17.0, *) { content.containerBackground(for: .widget) { PrayerBack() } }
         else { content.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).background(PrayerBack()) }
     }
 }
 
 struct AyahWidget: Widget {
-    private var families: [WidgetFamily] {
-        if #available(iOS 16.0, *) { return [.accessoryRectangular, .systemMedium, .systemSmall] }
-        return [.systemMedium, .systemSmall]
-    }
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "AyahWidget", provider: AyahProvider()) { AyahWidgetView(e: $0).widgetURL(URL(string: "hoxhallaret-app://kreu")) }
-            .configurationDisplayName("Ajet ose hadith").description("Një ajet ose hadith i shkurtër, ndërron vetë").supportedFamilies(families)
+            .configurationDisplayName("Ajet ose hadith").description("Një ajet ose hadith i shkurtër, ndërron vetë").supportedFamilies([.systemMedium, .systemSmall])   // only the card, no small lock-screen text (user 30 Dec 2026)
     }
 }
 

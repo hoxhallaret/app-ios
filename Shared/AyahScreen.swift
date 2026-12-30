@@ -70,15 +70,3 @@ struct AyahHome: View {
         }.frame(maxWidth: .infinity, maxHeight: .infinity).foregroundColor(.white)
     }
 }
-
-/// lock screen (iOS 16+): the phone colours it itself. The place is very small: a short ayah has its Arabic too, a longer one only the translation
-struct AyahLock: View {
-    let head: String, text: String, ar: String
-    var body: some View {
-        VStack(spacing: 1) {
-            headText(head, 12).lineLimit(1).minimumScaleFactor(0.6)
-            if !ar.isEmpty && text.count <= 62 { Text(ar).font(.custom("HxAjete", fixedSize: 17)).lineLimit(1).minimumScaleFactor(0.5) }
-            ayahText(text, 14).lineLimit(4).minimumScaleFactor(0.62)
-        }.multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-}
