@@ -51,16 +51,14 @@ private func headText(_ h: String, _ size: CGFloat) -> Text {
 struct AyahHome: View {
     let head: String, text: String, next: String?, small: Bool
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
-                headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.7)
-                Spacer(minLength: 0)
-                if !small, let n = next { lastBold(n, 13).lineLimit(1) }
-            }
-            Spacer(minLength: 6)
-            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .leading)
-            Spacer(minLength: 0)
-        }.foregroundColor(.white)
+        // user 30 Dec 2026: everything in the middle: the source, the words, the next prayer
+        VStack(alignment: .center, spacing: 0) {
+            headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 5)
+            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).multilineTextAlignment(.center).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .center)
+            Spacer(minLength: 5)
+            if !small, let n = next { lastBold(n, 13).lineLimit(1) }
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).foregroundColor(.white)
     }
 }
 
