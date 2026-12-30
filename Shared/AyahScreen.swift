@@ -54,9 +54,9 @@ struct AyahHome: View {
         // user 30 Dec 2026: everything in the middle: the source, the words, the next prayer
         VStack(alignment: .center, spacing: 0) {
             headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.7)
-            Spacer(minLength: 5)
-            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).multilineTextAlignment(.center).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .center)
-            Spacer(minLength: 5)
+            Spacer(minLength: small ? 7 : 10)
+            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).multilineTextAlignment(.center).environment(\._lineHeightMultiple, 0.84).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .center)
+            Spacer(minLength: small ? 0 : 10)
             if !small, let n = next { lastBold(n, 13).lineLimit(1) }
         }.frame(maxWidth: .infinity, maxHeight: .infinity).foregroundColor(.white)
     }
