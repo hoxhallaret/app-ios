@@ -156,6 +156,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             PrayerTable.save(m); WidgetCenter.shared.reloadAllTimelines()
         case "ekran":           // short ayat / hadith for the lock screen and home screen
             AyahScreen.save(m); WidgetCenter.shared.reloadTimelines(ofKind: "AyahWidget")
+        case "awake":           // reading or listening to the Qur'an: the screen does not go dark by itself
+            UIApplication.shared.isIdleTimerDisabled = (m["on"] as? Bool) ?? false
         case "theme":
             lightTheme = (m["light"] as? Bool) ?? false
             let bg = lightTheme ? lightBg : darkBg
