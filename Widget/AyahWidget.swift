@@ -32,9 +32,9 @@ struct AyahWidgetView: View {
         if lock { AyahLock(head: e.head, text: e.text) } else { AyahHome(head: e.head, text: e.text, next: e.next, small: family == .systemSmall) }
     }
     var body: some View {
-        if #available(iOS 17.0, *) { content.containerBackground(for: .widget) { if !lock { PrayerBack(bg: e.bg) } } }
+        if #available(iOS 17.0, *) { content.containerBackground(for: .widget) { if !lock { PrayerBack() } } }
         else if lock { content }
-        else { content.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).background(PrayerBack(bg: e.bg)) }
+        else { content.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).background(PrayerBack()) }
     }
 }
 

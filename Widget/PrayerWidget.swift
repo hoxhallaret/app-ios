@@ -35,9 +35,9 @@ struct PrayerWidgetView: View {
     }
     var body: some View {
         if #available(iOS 17.0, *) {
-            content.containerBackground(for: .widget) { if !lock { PrayerBack(bg: e.s?.bg ?? "#0E3A5A") } }
+            content.containerBackground(for: .widget) { if !lock { PrayerBack() } }
         } else if lock { content }
-        else { content.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).background(PrayerBack(bg: e.s?.bg ?? "#0E3A5A")) }
+        else { content.padding(16).frame(maxWidth: .infinity, maxHeight: .infinity).background(PrayerBack()) }
     }
 }
 

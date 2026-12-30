@@ -45,6 +45,7 @@ targets:
         CFBundleURLTypes: [{ CFBundleURLName: widget, CFBundleURLSchemes: [hoxhallaret-app] }]
         ITSAppUsesNonExemptEncryption: false
         UIBackgroundModes: [audio]
+        UIAppFonts: [Poppins-Light.ttf, Poppins-ExtraBold.ttf, Montserrat-Light.ttf, Montserrat-ExtraBold.ttf]
         UIRequiresFullScreen: true
         UILaunchScreen:
           UIColorName: LaunchBg
@@ -77,5 +78,6 @@ targets:
         CFBundleDisplayName: Hoxhallarët Tanë
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts: [Poppins-Light.ttf, Poppins-ExtraBold.ttf, Montserrat-Light.ttf, Montserrat-ExtraBold.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

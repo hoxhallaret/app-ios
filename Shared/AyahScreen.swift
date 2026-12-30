@@ -30,18 +30,35 @@ struct AyahScreen {
     }
 }
 
+/// Light text with the key words ExtraBold (names of Allah and of the Prophet, and the longest word)
+func ayahText(_ s: String, _ size: CGFloat) -> Text {
+    let w = s.components(separatedBy: " "); let long = w.max { $0.count < $1.count } ?? ""
+    let key = ["Allah", "Zot", "Muhamed", "Pejgamber", "Аллах", "Господар", "Мухамед"]
+    var out = Text("")
+    for (i, x) in w.enumerated() {
+        let bare = x.trimmingCharacters(in: CharacterSet(charactersIn: "„“\"(«"))
+        let b = x == long || key.contains { bare.hasPrefix($0) }
+        out = out + Text((i == 0 ? "" : " ") + x).font(hxFont(size, b, s))
+    }
+    return out
+}
+private func headText(_ h: String, _ size: CGFloat) -> Text {
+    guard let r = h.range(of: " · ") else { return Text(h).font(hxFont(size, true, h)) }
+    return Text(String(h[..<r.lowerBound])).font(hxFont(size, true, h)) + Text(String(h[r.lowerBound...])).font(hxFont(size, false, h))
+}
+
 /// home screen (small and medium): the source small, the text as big as it fits, the next prayer
 struct AyahHome: View {
     let head: String, text: String, next: String?, small: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
-                Text(head).font(.system(size: small ? 11.5 : 13, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                headText(head, small ? 11.5 : 13).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
-                if !small, let n = next { Text(n).font(.system(size: 13)).monospacedDigit().lineLimit(1) }
-            }.opacity(0.82)
+                if !small, let n = next { lastBold(n, 13).lineLimit(1) }
+            }
             Spacer(minLength: 6)
-            Text(text).font(.system(size: small ? 16 : 20, weight: .medium)).lineSpacing(1.5).minimumScaleFactor(0.55).frame(maxWidth: .infinity, alignment: .leading)
+            ayahText(text, small ? 16 : 20).foregroundStyle(hxShine).minimumScaleFactor(0.5).frame(maxWidth: .infinity, alignment: .leading)
             Spacer(minLength: 0)
         }.foregroundColor(.white)
     }
@@ -52,8 +69,8 @@ struct AyahLock: View {
     let head: String, text: String
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(head).font(.system(size: 12, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
-            Text(text).font(.system(size: 14)).lineLimit(4).minimumScaleFactor(0.62)
+            headText(head, 12).lineLimit(1).minimumScaleFactor(0.7)
+            ayahText(text, 14).lineLimit(4).minimumScaleFactor(0.62)
         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
