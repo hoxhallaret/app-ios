@@ -43,8 +43,8 @@ struct PrayerWidgetView: View {
 
 struct PrayerWidget: Widget {
     private var families: [WidgetFamily] {
-        if #available(iOS 16.0, *) { return [.systemMedium, .systemSmall, .accessoryRectangular, .accessoryInline] }
-        return [.systemMedium, .systemSmall]
+        if #available(iOS 16.0, *) { return [.systemMedium, .accessoryRectangular, .accessoryInline] }
+        return [.systemMedium]
     }
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "PrayerWidget", provider: PrayerProvider()) { PrayerWidgetView(e: $0).widgetURL(URL(string: "hoxhallaret-app://namazi")) }
