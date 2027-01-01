@@ -71,21 +71,6 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         web.load(URLRequest(url: URL(string: "\(Self.scheme)://app/index.html\(q)#\(hash)")!))
     }
 
-    /// The prayer's own icon (www/img/notif/<key>.png) as a notification picture. iOS moves the attached file into its
-    /// store, so a copy in the temporary folder is attached each time.
-    static func prayerIcon(_ key: String) -> UNNotificationAttachment? {
-        guard key.range(of: "^[a-z]{3,10}$", options: .regularExpression) != nil,
-              let www = Bundle.main.url(forResource: "www", withExtension: nil) else { return nil }
-        let src = www.appendingPathComponent("img/notif/\(key).png")
-        guard FileManager.default.fileExists(atPath: src.path) else { NSLog("HXTEST icon missing: \(src.path)"); return nil }
-        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("hx-\(key)-\(UUID().uuidString).png")
-        do {
-            try FileManager.default.copyItem(at: src, to: tmp)
-            let a = try UNNotificationAttachment(identifier: key, url: tmp, options: nil)
-            NSLog("HXTEST icon attached: \(key)"); return a
-        } catch { NSLog("HXTEST icon error: \(error)"); return nil }
-    }
-
     // MARK: - Links
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -190,7 +175,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                     let ez = ((it["ez"] as? Int) ?? 0) == 1
                     c.sound = withSound ? (ez ? UNNotificationSound(named: UNNotificationSoundName("ezan.wav")) : .default) : nil
                     c.userInfo = ["hash": (it["hash"] as? String) ?? "namazi"]   // page to open when tapped
-                    if let ik = it["icon"] as? String, let a = Self.prayerIcon(ik) { c.attachments = [a] }   // our prayer icon (right side)
+                    // user 1 Jan 2027: one icon only, the app's own (iOS draws it): no picture on the right
                     let date = Date(timeIntervalSince1970: at)
                     let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
                     let req = UNNotificationRequest(identifier: "namaz-\(Int(at))", content: c,

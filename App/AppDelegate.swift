@@ -34,7 +34,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
                                                      ("Dhikri i mëngjesit", "Pas namazit të sabahut, koha për dhikrin e mëngjesit.", 22, "dhikrm")]
             for (i, it) in items.enumerated() {
                 let n = UNMutableNotificationContent(); n.title = it.0; n.body = it.1; n.sound = .default
-                if let a = WebViewController.prayerIcon(it.3) { n.attachments = [a] }
                 c.add(UNNotificationRequest(identifier: "hxtest-\(i)", content: n,
                                             trigger: UNTimeIntervalNotificationTrigger(timeInterval: it.2, repeats: false)))
             }
