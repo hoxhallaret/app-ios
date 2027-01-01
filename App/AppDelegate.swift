@@ -31,7 +31,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         c.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             NSLog("HXTEST notification permission: \(granted)")
             let items: [(String, String, Double, String)] = [("Akshami 16:16", "Ezani po thërret · Strugë", 6, "akshami"),
-                                                     ("Dhikri i mëngjesit", "Pas namazit të sabahut, koha për dhikrin e mëngjesit.", 22, "dhikrm")]
+                                                     ("Dhikri i mëngjesit", "", 22, "dhikrm")]
             for (i, it) in items.enumerated() {
                 let n = UNMutableNotificationContent(); n.title = it.0; n.body = it.1; n.sound = .default
                 c.add(UNNotificationRequest(identifier: "hxtest-\(i)", content: n,
